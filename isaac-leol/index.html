@@ -17,17 +17,17 @@
 <style>
 /* Layout: app de una columna para celular, pestañas fijas abajo; el plan llega en un código que pega la paciente */
 :root{
-  --bg:#F2F0EA; --card:#FAF9F5; --ink:#1F2B23; --muted:#5F6B62; --line:#DCD7CA;
-  --bosque:#214D31; --rosa:#D9CDB6; --orquidea:#A67C46; --lima:#C2DC80; --salvia:#93B25A; --malva:#E4E1D5;
-  --title:#214D31; --tab:#FAF9F5; --field:#FFFFFF;
+  --bg:#F3EEF1; --card:#FBF9FA; --ink:#1F2B23; --muted:#5F6B62; --line:#E0D5DA;
+  --bosque:#214D31; --rosa:#EA9CAF; --orquidea:#D56989; --lima:#C2DC80; --salvia:#93B25A; --malva:#E4D6DD;
+  --title:#214D31; --tab:#FBF9FA; --field:#FFFFFF;
   --serif:'Instrument Serif',Georgia,serif; --sans:'Instrument Sans','Helvetica Neue',Arial,sans-serif; --firma:'Mrs Saint Delafield',cursive;
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
-  --bg:#141C17; --card:#1D2721; --ink:#ECE9E0; --muted:#A8B3AB; --line:#2F3B33;
-  --title:#C2DC80; --tab:#1D2721; --malva:#4F4A3E; --field:#141C17; color-scheme:dark}}
+  --bg:#141C17; --card:#1D2721; --ink:#EDE6EA; --muted:#A8B3AB; --line:#2F3B33;
+  --title:#C2DC80; --tab:#1D2721; --malva:#5A4A52; --field:#141C17; color-scheme:dark}}
 :root[data-theme="dark"]{
-  --bg:#141C17; --card:#1D2721; --ink:#ECE9E0; --muted:#A8B3AB; --line:#2F3B33;
-  --title:#C2DC80; --tab:#1D2721; --malva:#4F4A3E; --field:#141C17; color-scheme:dark}
+  --bg:#141C17; --card:#1D2721; --ink:#EDE6EA; --muted:#A8B3AB; --line:#2F3B33;
+  --title:#C2DC80; --tab:#1D2721; --malva:#5A4A52; --field:#141C17; color-scheme:dark}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.45;margin:0}
@@ -72,9 +72,41 @@ h2{font-family:var(--serif);font-weight:400;font-size:26px;margin:0;color:var(--
 .dot:active{transform:scale(.9)}
 .ejm{font-size:12px;color:var(--muted)}
 /* comidas */
+/* dibujos */
+.ico{flex:none;vertical-align:middle}
+.g-top h3,.mc-top h3,.supc h3{display:flex;align-items:center;gap:8px}
+.cm h4{display:flex;align-items:center;gap:6px}
+.rct summary .ico{margin-right:8px;vertical-align:-6px}
+.gt .ico{margin-right:4px}
+.sup .h{display:flex;flex-direction:column;align-items:flex-start;gap:2px}
+.res-ilus{margin-left:auto;background:#FBF9FA;border-radius:50%;padding:6px;width:62px;height:62px;transform:rotate(-6deg)}
+.tit-ilus{display:flex;align-items:center;gap:12px}
+.tit-ilus>.ico{background:var(--card);border:1px solid var(--line);border-radius:50%;padding:7px;width:64px;height:64px}
+.marca{display:flex;align-items:flex-end;gap:2px}
+.hojita{margin-bottom:6px;transform:rotate(8deg)}
+.chispa{display:inline-block;vertical-align:super}
+.g{position:relative;overflow:hidden}
+.g::after{content:"";position:absolute;right:-18px;top:-18px;width:56px;height:56px;border-radius:50%;background:var(--malva);opacity:.35}
+.g>*{position:relative;z-index:1}
+@media (prefers-reduced-motion:no-preference){.res-ilus{animation:bamb 3s ease-in-out infinite}@keyframes bamb{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(4deg)}}}
+
 .comidas{display:flex;flex-direction:column}
 .cm{display:grid;grid-template-columns:54px 1fr;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
 .cm:last-child{border-bottom:0}
+/* suplementos (PLAN.su) */
+.sup{display:grid;grid-template-columns:54px 1fr 34px;gap:10px;align-items:center;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:11px 0;font:inherit;color:inherit;cursor:pointer}
+.sup:last-child{border-bottom:0}
+.sup .h{font-family:var(--serif);font-size:17px;color:var(--title);font-variant-numeric:tabular-nums;line-height:1.1}
+.sup b{display:block;font-size:14px;font-weight:600}
+.sup small{display:block;font-size:12.5px;color:var(--muted);line-height:1.35;margin-top:2px}
+.sup .ck{width:30px;height:30px;border-radius:50%;border:2px solid var(--orquidea);display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:700;color:#fff}
+.sup.on .ck{background:var(--orquidea)}
+.sup.on b{color:var(--muted)}
+.supc{padding:14px 0;border-bottom:1px solid var(--line)}
+.supc:last-child{border-bottom:0}
+.supc h3{margin:0;font-family:var(--serif);font-weight:400;font-size:21px;color:var(--title)}
+.supc .cuando{display:inline-block;margin:6px 0 4px;font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;background:var(--lima);color:#214D31}
+.supc p{margin:4px 0 0;font-size:13.5px;line-height:1.45}
 .cm .h{font-family:var(--serif);font-size:19px;color:var(--title);font-variant-numeric:tabular-nums}
 .cm h4{margin:0 0 4px;font-size:14px;font-weight:600}
 .chips{display:flex;flex-wrap:wrap;gap:5px}
@@ -174,7 +206,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-vi
 <body>
 <div class="wrap">
   <header>
-    <div><div class="marca">Porci<em>ona</em></div><div class="rol">por Romina Valenzuela · nutricionista</div></div>
+    <div><div class="marca">Porci<em>ona</em><svg class="hojita" width="22" height="22" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 40c0-12 6-22 18-26-2 14-8 24-18 26z" fill="#C2DC80" stroke="#214D31" stroke-width="2.4" stroke-linejoin="round"/><path d="M24 40c4-8 9-14 16-22" fill="none" stroke="#214D31" stroke-width="2" stroke-linecap="round"/><path d="M8 12l1.2 3.3 3.3 1.2-3.3 1.2L8 21l-1.2-3.3-3.3-1.2 3.3-1.2z" fill="#EA9CAF"/></svg></div><div class="rol">por Romina Valenzuela · nutricionista</div></div>
     <span class="hola" id="hola"></span>
   </header>
   <main id="app"></main>
@@ -193,13 +225,38 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-vi
 /* ===================== Grupos y guía de porciones (de la guía de Romina) ===================== */
 const GRUPOS={
   cereales:{nombre:"Cereales",c:"#C2DC80",k:"#214D31",ej:"½ marraqueta o ¾ taza de arroz cocido"},
-  proteinas:{nombre:"Proteínas",c:"#A67C46",k:"#FFFFFF",ej:"½ palma de pechuga de pollo (50 g) o 1 huevo"},
-  frutas:{nombre:"Frutas",c:"#D9CDB6",k:"#214D31",ej:"1 manzana o 1 taza de frambuesas"},
+  proteinas:{nombre:"Proteínas",c:"#D56989",k:"#FFFFFF",ej:"½ palma de pechuga de pollo (50 g) o 1 huevo"},
+  frutas:{nombre:"Frutas",c:"#EA9CAF",k:"#214D31",ej:"1 manzana o 1 taza de frambuesas"},
   verduras:{nombre:"Verduras",c:"#3A6B4A",k:"#FFFFFF",ej:"1 taza de brócoli cocido o 1 tomate"},
-  lacteos:{nombre:"Lácteos",c:"#E4E1D5",k:"#214D31",ej:"1 vaso de leche descremada o ½ yogurt protein"},
+  lacteos:{nombre:"Lácteos",c:"#E4D6DD",k:"#214D31",ej:"1 vaso de leche descremada o ½ yogurt protein"},
   grasas:{nombre:"Grasas",c:"#93B25A",k:"#FFFFFF",ej:"15 almendras o 4 cucharaditas de aceite de oliva"}
 };
 const ORDEN=["cereales","proteinas","frutas","verduras","lacteos","grasas"];
+/* ===================== Dibujos ===================== */
+const _T='fill="none" stroke="#214D31" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"';
+const ICO={
+ cereales:`<path d="M24 42V12" ${_T}/><g fill="#C2DC80" stroke="#214D31" stroke-width="1.8"><ellipse cx="18" cy="16" rx="4" ry="6.5" transform="rotate(-25 18 16)"/><ellipse cx="30" cy="16" rx="4" ry="6.5" transform="rotate(25 30 16)"/><ellipse cx="18" cy="27" rx="4" ry="6.5" transform="rotate(-25 18 27)"/><ellipse cx="30" cy="27" rx="4" ry="6.5" transform="rotate(25 30 27)"/><ellipse cx="24" cy="8" rx="3.5" ry="5.5"/></g>`,
+ proteinas:`<ellipse cx="24" cy="30" rx="18" ry="9" fill="#FBF9FA" stroke="#214D31" stroke-width="2"/><path d="M13 28c-2-7 5-12 10-10 5-4 13-1 12 6 4 3 0 9-6 8-5 3-13 3-16-4z" fill="#fff" stroke="#214D31" stroke-width="2"/><circle cx="24" cy="25" r="5" fill="#F7C948" stroke="#214D31" stroke-width="2"/><path d="M22 23.5a2 2 0 0 1 2-1.5" stroke="#fff" stroke-width="1.6" stroke-linecap="round" fill="none"/>`,
+ frutas:`<path d="M24 16c-4-4-14-3-14 8 0 9 6 16 10 16 2 0 3-1 4-1s2 1 4 1c4 0 10-7 10-16 0-11-10-12-14-8z" fill="#EA9CAF" stroke="#214D31" stroke-width="2"/><path d="M24 16c0-4 1-7 3-9" ${_T}/><path d="M26 12c3-4 8-4 10-2-3 3-7 4-10 2z" fill="#C2DC80" stroke="#214D31" stroke-width="2"/><path d="M16 22a4 4 0 0 1 3-3" stroke="#fff" stroke-width="2" stroke-linecap="round" fill="none"/>`,
+ verduras:`<path d="M24 42V27M24 34l-5-6M24 33l5-5" ${_T}/><circle cx="16" cy="20" r="7" fill="#93B25A" stroke="#214D31" stroke-width="2"/><circle cx="32" cy="20" r="7" fill="#93B25A" stroke="#214D31" stroke-width="2"/><circle cx="24" cy="13" r="8" fill="#C2DC80" stroke="#214D31" stroke-width="2"/>`,
+ lacteos:`<path d="M15 14h18l-2 27H17z" fill="#fff" stroke="#214D31" stroke-width="2" stroke-linejoin="round"/><path d="M16 23c5 2 11-2 16 0l-1 18H17z" fill="#E4D6DD"/><path d="M15 14h18l-2 27H17z" ${_T}/><path d="M18 14l2-6h8l2 6" ${_T}/>`,
+ grasas:`<path d="M24 6c-8 0-13 10-13 20 0 9 6 15 13 15s13-6 13-15C37 16 32 6 24 6z" fill="#93B25A" stroke="#214D31" stroke-width="2"/><path d="M24 12c-5 0-8 7-8 14 0 6 4 10 8 10s8-4 8-10c0-7-3-14-8-14z" fill="#E9F2C8"/><circle cx="24" cy="27" r="5.5" fill="#B7794B" stroke="#214D31" stroke-width="1.8"/>`,
+ taza:`<path d="M10 18h24v12a10 10 0 0 1-10 10h-4a10 10 0 0 1-10-10z" fill="#EA9CAF" stroke="#214D31" stroke-width="2"/><path d="M34 21h3a5 5 0 0 1 0 10h-3" ${_T}/><path d="M18 8c-2 3 2 4 0 7M25 8c-2 3 2 4 0 7" ${_T}/>`,
+ plato:`<circle cx="24" cy="24" r="17" fill="#FBF9FA" stroke="#214D31" stroke-width="2"/><path d="M24 7v17h17A17 17 0 0 0 24 7z" fill="#3A6B4A" opacity=".85"/><path d="M24 24v17A17 17 0 0 0 41 24z" fill="#D56989" opacity=".85"/><path d="M24 24H7a17 17 0 0 0 17 17z" fill="#C2DC80"/><circle cx="24" cy="24" r="17" ${_T}/>`,
+ luna:`<path d="M30 8a16 16 0 1 0 10 26A13 13 0 0 1 30 8z" fill="#C2DC80" stroke="#214D31" stroke-width="2" stroke-linejoin="round"/><path d="M38 10l1 3 3 1-3 1-1 3-1-3-3-1 3-1z" fill="#EA9CAF"/><circle cx="18" cy="26" r="1.6" fill="#214D31"/><circle cx="25" cy="27" r="1.6" fill="#214D31"/><path d="M19 31c2 1.5 4 1.5 6 0" ${_T}/>`,
+ rayo:`<path d="M27 5L12 27h10l-3 16 17-24H25z" fill="#F7C948" stroke="#214D31" stroke-width="2" stroke-linejoin="round"/>`,
+ pastilla:`<g transform="rotate(-35 24 24)"><rect x="8" y="17" width="32" height="14" rx="7" fill="#fff" stroke="#214D31" stroke-width="2"/><path d="M24 17h9a7 7 0 0 1 0 14h-9z" fill="#EA9CAF" stroke="#214D31" stroke-width="2"/></g>`,
+ sobre:`<rect x="12" y="8" width="24" height="32" rx="3" fill="#C2DC80" stroke="#214D31" stroke-width="2"/><path d="M12 14h24M12 34h24" ${_T} stroke-dasharray="2 3"/><circle cx="24" cy="24" r="4" fill="#fff" stroke="#214D31" stroke-width="1.6"/>`,
+ jeringa:`<g transform="rotate(-45 24 24)"><rect x="10" y="19" width="22" height="10" rx="2" fill="#E4D6DD" stroke="#214D31" stroke-width="2"/><path d="M32 24h8M6 24h4M6 19v10M17 19v4M22 19v4M27 19v4" ${_T}/></g>`,
+ olla:`<path d="M9 20h30v12a8 8 0 0 1-8 8H17a8 8 0 0 1-8-8z" fill="#D56989" stroke="#214D31" stroke-width="2"/><path d="M6 20h36M20 14h8" ${_T}/><path d="M18 10c-1 2 1 3 0 5M30 10c-1 2 1 3 0 5" ${_T}/>`,
+ brote:`<path d="M24 42V24" ${_T}/><path d="M24 28c-8 0-13-5-13-12 8 0 13 5 13 12z" fill="#C2DC80" stroke="#214D31" stroke-width="2"/><path d="M24 24c0-8 5-13 13-13 0 8-5 13-13 13z" fill="#93B25A" stroke="#214D31" stroke-width="2"/><path d="M14 42h20" ${_T}/>`,
+ bowl:`<path d="M6 22h36c0 11-8 18-18 18S6 33 6 22z" fill="#C2DC80" stroke="#214D31" stroke-width="2"/><circle cx="16" cy="18" r="4" fill="#EA9CAF" stroke="#214D31" stroke-width="1.6"/><circle cx="25" cy="16" r="5" fill="#93B25A" stroke="#214D31" stroke-width="1.6"/><circle cx="33" cy="19" r="3.5" fill="#F7C948" stroke="#214D31" stroke-width="1.6"/><circle cx="19" cy="29" r="1.6" fill="#214D31"/><circle cx="29" cy="29" r="1.6" fill="#214D31"/><path d="M21 33c2 2 4 2 6 0" ${_T}/>`
+};
+const ico=(n,sz=28,c="")=>ICO[n]?`<svg class="ico ${c}" width="${sz}" height="${sz}" viewBox="0 0 48 48" aria-hidden="true">${ICO[n]}</svg>`:"";
+function icoComida(n){n=norm(n||"");return n.includes("desay")?"taza":n.includes("almuer")?"plato":(n.includes("pre ")||n.includes("entren"))?"rayo":(n.includes("cena")||n.includes("once"))?"luna":n.includes("cola")?"frutas":"bowl";}
+function icoSup(x){const t=norm((x[1]||"")+" "+(x[0]||""));return t.includes("inyec")?"jeringa":(t.includes("sobre")||t.includes("polvo")||t.includes("scoop"))?"sobre":"pastilla";}
+const chispa=(c="#EA9CAF")=>`<svg class="chispa" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5c.6 5.2 2.3 8.9 10.5 10.5-8.2 1.6-9.9 5.3-10.5 10.5-.6-5.2-2.3-8.9-10.5-10.5C9.7 10.4 11.4 6.7 12 1.5z" fill="${c}"/></svg>`;
+
 const G=s=>s.split("|").map(x=>x.split("~"));
 const GUIA={
  cereales:G("Pan marraqueta~½ unidad|Pan hallulla~½ unidad|Pan masa madre~1 rebanada|Pan de molde integral~2 rebanadas|Pan de molde blanco~3 rebanadas|Pan pita~1½ unidad|Pan ciabatta~½ unidad|Pan baguette~⅛ unidad|Pan Hi Low~3 rebanadas|Tortilla S~2 unidades|Tortilla M~1 unidad|Arroz blanco (cocido)~¾ taza|Arroz integral (cocido)~¾ taza|Camote~½ unidad|Papa~1 unidad|Choclo~1 taza|Cous cous~1 taza|Mijo~¾ taza|Pasta blanca (cocida)~¾ taza|Pasta integral (cocida)~¾ taza|Plátano verde~1 unidad|Pastelera~½ taza|Quínoa (cocida)~1 taza|Cabritas~3 tazas|Avena instantánea~½ taza|Granola~½ taza|Granola proteica~½ taza|Cereal En Línea~1 taza|Cereal Vivo~¾ taza|Cereal Chocapic S.A.~1 taza|Cereal Fitness~¾ taza|Muesli~½ taza|Quínoa pop S.A.~½ taza|Galletas de soda~6 unidades|Galletas de arroz~6 unidades|Galletas Salma~6 unidades|Galletas de salvado~6 unidades|Galletas Crackelet~12 unidades|Galletas azucaradas~3 unidades|Barra Soul Bar~1 unidad|Barra Mizos~1 unidad|Barra Quaker~2 unidades|Barra En Línea~2 unidades|Galleta Mizos chocolate~2 paquetes|Bulgur~¼ taza|Mote~¼ taza|Harina de arroz~⅓ taza|Harina de avena~⅓ taza|Harina blanca~⅓ taza|Harina integral~⅓ taza|Harina de quínoa~⅓ taza|Harina de garbanzos~⅓ taza|Polenta~⅓ taza|Sémola~⅓ taza|Maicena~2 cucharaditas|Papel de arroz~4 unidades"),
@@ -213,10 +270,10 @@ const GUIA={
 /* ===================== Cardio (plantillas) ===================== */
 const CARDIO={
   moderado:{t:"Cardio moderado",cls:"m",txt:"Esfuerzo 5–6 de 10: puedes hablar en frases cortas.",it:m=>["5 min de entrada suave",`${Math.max(5,m-10)} min a ritmo constante: caminata rápida en pendiente, bicicleta o elíptica`,"5 min de vuelta a la calma"]},
-  hiit:{t:"HIIT",cls:"h",txt:"Tramos intensos (8–9 de 10) con pausas para recuperar. Hazlo en bicicleta, elíptica o caminadora en subida: sin saltos ni trote, para cuidar tus rodillas. Ese día también suma tus pasos.",it:m=>["5 min de calentamiento",`${Math.max(4,Math.round((m-10)/2))} rondas: 30 s intenso + 90 s suave`,"5 min de vuelta a la calma"]},
+  hiit:{t:"HIIT",cls:"h",txt:"Tramos intensos (8–9 de 10) con pausas para recuperar.",it:m=>["5 min de calentamiento",`${Math.max(4,Math.round((m-10)/2))} rondas: 30 s intenso + 90 s suave`,"5 min de vuelta a la calma"]},
   pendiente:{t:"Caminadora con inclinación",cls:"m",txt:"Esfuerzo 5–6 de 10: respiras más rápido pero puedes hablar en frases cortas. Sin correr.",it:m=>["5 min de calentamiento: 0–2 % de inclinación, paso cómodo",`${Math.max(5,m-10)} min con inclinación de 6 a 10 % a paso firme (4,5–5,5 km/h). Sube 1 % cada semana`,"5 min de vuelta a la calma: baja la inclinación y la velocidad","Sin afirmarte de las barandas: brazos libres y espalda derecha"]},
   intervalos:{t:"Intervalos en pendiente",cls:"h",txt:"Alternas subidas exigentes (7–8 de 10) con tramos suaves. Sin correr.",it:m=>["5 min de calentamiento en plano",`${Math.max(3,Math.round((m-10)/4))} rondas: 2 min con inclinación de 10 a 12 % + 2 min con inclinación de 2 %`,"5 min de vuelta a la calma"]},
-  caminata:{t:"Caminata",cls:"m",txt:"Paso firme, que te cueste un poco conversar. Meta de pasos del día: semana 1, 5.000 · semana 2, 6.500 · semana 3, 8.000 · semana 4, 10.000.",it:m=>[`${m} min de caminata`,`Si no tienes tiempo seguido, divídela en 2 de ${Math.round(m/2)} min`]}
+  caminata:{t:"Caminata",cls:"m",txt:"Paso firme, que te cueste un poco conversar.",it:m=>[`${m} min de caminata`,`Si no tienes tiempo seguido, divídela en 2 de ${Math.round(m/2)} min`]}
 };
 const ETQ={moderado:"Cardio",hiit:"HIIT",caminata:"Camina",pendiente:"Caminadora",intervalos:"Subidas"};
 
@@ -383,6 +440,29 @@ function vistaCarga(error){
   <button class="btn" id="cargar">Cargar mi plan</button>
   <button class="link" id="demo">Ver un plan de ejemplo</button></div>`;
 }
+/* ===================== Suplementos (PLAN.su) =====================
+   su = [[nombre, dosis, hora o momento, nota corta, dias (0=lun…6=dom, opcional), [semana desde, hasta] desde PLAN.mi (opcional), detalle]] */
+function semDeMi(d){if(!PLAN.mi)return 0;const ini=lunesDe(new Date(PLAN.mi+"T12:00:00"));return Math.floor((lunesDe(d)-ini)/(7*864e5))+1}
+function supToca(x,d){const dw=(d.getDay()+6)%7;if(x[4]&&x[4].length&&!x[4].includes(dw))return false;if(x[5]){const w=semDeMi(d);if(w<x[5][0]||w>x[5][1])return false}return true}
+function supCaja(k,d){
+  const L=(PLAN.su||[]).map((x,i)=>i).filter(i=>supToca(PLAN.su[i],d)); if(!L.length)return "";
+  const H=(S.sup&&S.sup[k])||{};
+  return `<div><h2>Tus suplementos <em>de hoy</em></h2><p class="sub">Toca cada uno cuando lo tomes.</p></div><div class="caja">`+L.map(i=>{const x=PLAN.su[i],on=!!H[i];
+    return `<button class="sup${on?" on":""}" data-sup="${i}" aria-pressed="${on}"><span class="h">${ico(icoSup(x),26)}${esc(x[2]||"")}</span><span><b>${esc(x[0])}</b><small>${esc(x[1]||"")}${x[3]?" · "+esc(x[3]):""}</small></span><span class="ck">${on?"✓":""}</span></button>`}).join("")+"</div>";
+}
+function supCuando(x){
+  const DL=["lunes","martes","miércoles","jueves","viernes","sábados","domingos"];
+  let t=x[4]&&x[4].length&&x[4].length<7?"Los "+x[4].map(i=>DL[i]).join(" y "):"Todos los días";
+  if(x[5]&&PLAN.mi){const a=lunesDe(new Date(PLAN.mi+"T12:00:00"));a.setDate(a.getDate()+(x[5][0]-1)*7);const b=lunesDe(new Date(PLAN.mi+"T12:00:00"));b.setDate(b.getDate()+(x[5][1]-1)*7+(x[4]&&x[4].length?Math.max(...x[4]):6));
+    t+=` · del ${a.getDate()} de ${MESES[a.getMonth()]} al ${b.getDate()} de ${MESES[b.getMonth()]}`}
+  return t+(x[2]&&!(x[4]&&x[4].length&&x[4].length<7)?" · "+x[2]:"");
+}
+function vistaSup(){
+  let h=`<div><h1>Tus <em>suplementos</em> ${chispa()}</h1><p class="sub">Tu esquema completo. Cada día los marcas en Hoy.</p></div><div class="caja">`;
+  (PLAN.su||[]).forEach(x=>{h+=`<div class="supc"><h3>${ico(icoSup(x),32)}${esc(x[0])}</h3><span class="cuando">${esc(supCuando(x))}</span><p><b>${esc(x[1]||"")}</b>${x[3]?" · "+esc(x[3]):""}</p>${x[6]?`<p>${esc(x[6])}</p>`:""}</div>`});
+  return h+"</div>";
+}
+const soloSup=()=>PLAN&&PLAN.su&&PLAN.su.length&&!(PLAN.s||[]).some(sesion)&&!(CD()&&PLAN.sc);
 function vistaHoy(){
   const k=fk(fecha), d=S.dias[k]||{}, hoy=fk(new Date())===k;
   const tot=totalReq(), m=marcado(k), pct=tot?m/tot:0, C=2*Math.PI*30;
@@ -393,13 +473,13 @@ function vistaHoy(){
   <div class="resumen"><svg class="anillo" viewBox="0 0 74 74"><circle cx="37" cy="37" r="30" fill="none" stroke="rgba(255,255,255,.18)" stroke-width="7"/>
   <circle cx="37" cy="37" r="30" fill="none" stroke="#C2DC80" stroke-width="7" stroke-linecap="round" stroke-dasharray="${C*pct} ${C}" transform="rotate(-90 37 37)"/>
   <text x="37" y="44" text-anchor="middle">${fr(m)}/${fr(tot)}</text></svg>
-  <div><small>Porciones del día</small><p>${msg}</p></div></div><div class="grupos">`;
+  <div><small>Porciones del día</small><p>${msg}</p></div>${ico(pct>=1?"bowl":"brote",58,"res-ilus")}</div><div class="grupos">`;
   ORDEN.forEach(g=>{
     const r=req(g); if(!r) return;
     const Gr=GRUPOS[g], v=d[g]||0, n=Math.ceil(r);
     let dots="";
     for(let i=0;i<n;i++){const half=(i===n-1&&r%1);dots+=`<button class="dot${half?" half":""}${i<v?" on":""}" style="--c:${Gr.c};--k:${Gr.k}" data-g="${g}" data-i="${i}" aria-label="${Gr.nombre} porción ${i+1}" aria-pressed="${i<v}"></button>`;}
-    h+=`<div class="g"><div class="g-top"><h3>${Gr.nombre}</h3><span class="${v>=n?"ok":""}">${fr(Math.min(v,r))} de ${fr(r)}</span></div>
+    h+=`<div class="g"><div class="g-top"><h3>${ico(g,30)}${Gr.nombre}</h3><span class="${v>=n?"ok":""}">${fr(Math.min(v,r))} de ${fr(r)}</span></div>
     <div class="dots">${dots}</div><div class="ejm">1 porción = ${Gr.ej}</div></div>`;
   });
   if(CD()){const I=cdInfo(fecha);
@@ -407,28 +487,28 @@ function vistaHoy(){
     if(!I) return h+`<p class="sub">Para mostrarte tus horarios, cuéntame una sola vez: ¿qué día de tu turno es hoy?</p></div>${cdSel()}`;
     const T=I.T, ord=T.o;
     h+=`<p class="turnohoy"><span>Hoy: <b>${esc(PLAN.cd.n[I.dia])}</b> · ${esc(T.s)}</span><button class="link" data-cdreset="1">Cambiar</button></p><p class="sub">Puedes mover tus frutas, lácteos y grasas entre comidas, siempre que completes el total.</p></div><div class="caja comidas">`;
-    ord.forEach(i=>{h+=`<div class="cm"><span class="h">${T.h[i]}</span><div><h4>${esc(T.n[i])}</h4><div class="chips">${chipsDe(porcDe(T,i))}</div></div></div>`;});
-    return h+"</div>";}
+    ord.forEach(i=>{h+=`<div class="cm"><span class="h">${T.h[i]}</span><div><h4>${ico(icoComida(T.n[i]),22)}${esc(T.n[i])}</h4><div class="chips">${chipsDe(porcDe(T,i))}</div></div></div>`;});
+    return h+"</div>"+supCaja(k,fecha);}
   const T=turno(semActual()), ord=T?T.o:PLAN.d.map((_,i)=>i);
   h+=`</div><div><h2>Cómo repartir <em>tu día</em></h2><p class="sub">${T?`Esta semana: <b>${esc(T.t)}</b> · ${esc(T.s)}. `:""}Puedes mover porciones entre comidas, siempre que completes el total.</p></div><div class="caja comidas">`;
-  ord.forEach(i=>{const t=PLAN.d[i];h+=`<div class="cm"><span class="h">${T?T.h[i]:(t[1]||"")}</span><div><h4>${T?esc(T.n[i]):t[0]}</h4><div class="chips">${chipsDe(t[2])}</div></div></div>`;});
-  return h+"</div>";
+  ord.forEach(i=>{const t=PLAN.d[i];h+=`<div class="cm"><span class="h">${T?T.h[i]:(t[1]||"")}</span><div><h4>${ico(icoComida(T?T.n[i]:t[0]),22)}${T?esc(T.n[i]):t[0]}</h4><div class="chips">${chipsDe(t[2])}</div></div></div>`;});
+  return h+"</div>"+supCaja(k,fecha);
 }
 function vistaMinutaCiclo(){
   const C=CD(), M=PLAN.m, I=cdInfo(new Date()), hk=fk(new Date()), comi=(S.comi&&S.comi[hk])||{};
   if(semMin>=M.length) semMin=0; if(diaMin>=C.k.length) diaMin=I?I.dia:0;
   const T=PLAN.mt[C.k[diaMin]], esHoy=I&&I.v===semMin&&I.dia===diaMin;
-  let h=`<div><h1>Tu minuta <em>por turno</em></h1><p class="sub">Ideas para cada día de tu ciclo de turnos (${C.k.length} días). Este plan es solo para esta etapa de bajar de peso para tu postulación; después lo ajustamos. Son tus mismas porciones: solo cambian el orden y la hora. Puedes cambiar cualquier alimento por otro del mismo grupo.</p></div>`;
+  let h=`<div><h1>Tu minuta <em>por turno</em></h1><p class="sub">Ideas para cada día de tu ciclo de turnos (${C.k.length} días). Son tus mismas porciones: solo cambian el orden y la hora. Puedes cambiar cualquier alimento por otro del mismo grupo.</p></div>`;
   if(!I) h+=`<p class="tipm">Para marcar tu día de hoy, cuéntame una sola vez: ¿qué día de tu turno es hoy?</p>${cdSel()}`;
   h+=`<div class="semsel">${M.map((_,v)=>`<button data-sem="${v}" class="${I&&v===I.v?"actual":""}" aria-pressed="${v===semMin}">Ciclo ${v+1}</button>`).join("")}</div>
   <div class="dsel c8">${C.n.map((n,i)=>`<button data-dm="${i}" class="${I&&I.v===semMin&&i===I.dia?"hoy":""}" aria-pressed="${i===diaMin}">${esc(n)}</button>`).join("")}</div>
   <p class="tipm"><b>${esc(T.t)}</b> · ${esc(T.s)}${I?(esHoy?". Es tu día de hoy.":""):""}</p>`;
   T.o.forEach(i=>{const txt=esc(((M[semMin]||[])[diaMin]||[])[i]||"Libre: agua o infusión.");
-    h+=`<div class="mc"><div class="mc-top"><h3>${esc(T.n[i])}</h3><span>${T.h[i]}</span></div><p>${txt}</p><div class="chips">${chipsDe(porcDe(T,i))}</div>
+    h+=`<div class="mc"><div class="mc-top"><h3>${ico(icoComida(T.n[i]),30)}${esc(T.n[i])}</h3><span>${T.h[i]}</span></div><p>${txt}</p><div class="chips">${chipsDe(porcDe(T,i))}</div>
     ${esHoy?`<button class="comi${comi[i]?" on":""}" data-comi="${i}" aria-pressed="${!!comi[i]}">${comi[i]?"✓ Marcado en Hoy":"Lo comí: marcar en Hoy"}</button>`:""}</div>`;});
   h+=`<p class="tipm">En tu día de hoy, el botón “Lo comí” suma esas porciones a tu registro de la pestaña Hoy.${PLAN.rec?" Las recetas que nombra tu minuta están aquí abajo.":""}</p>`;
   if(PLAN.rec&&PLAN.rec.length) h+=`<div><h2>Tus <em>recetas</em></h2><p class="sub">Toca una receta para verla. Ya están ajustadas a tus porciones.</p></div><div class="recetas">`+
-      PLAN.rec.map(r=>`<details class="rct"><summary>${esc(r[0])}${r[1]?`<small>${esc(r[1])}</small>`:""}</summary><p>${esc(r[2])}</p></details>`).join("")+`</div>`;
+      PLAN.rec.map(r=>`<details class="rct"><summary>${ico(norm(r[1]||"")==="tips"?"brote":"olla",26)}${esc(r[0])}${r[1]?`<small>${esc(r[1])}</small>`:""}</summary><p>${esc(r[2])}</p></details>`).join("")+`</div>`;
   return h;
 }
 function vistaMinuta(){
@@ -445,19 +525,20 @@ function vistaMinuta(){
   <div class="dsel">${DN.map((n,i)=>`<button data-dm="${i}" class="${esSemHoy&&i===hoyIdx?"hoy":""}" aria-pressed="${i===diaMin}">${n}</button>`).join("")}</div>`;
   ord.forEach(i=>{const t=PLAN.d[i];
     const txt=M?esc(((M[semMin]||[])[diaMin]||[])[i]||"Libre: agua o infusión."):plato(semMin*7+diaMin,i,t[0],t[2]);
-    h+=`<div class="mc"><div class="mc-top"><h3>${T?esc(T.n[i]):t[0]}</h3><span>${T?T.h[i]:(t[1]||"")}</span></div><p>${txt}</p><div class="chips">${chipsDe(t[2])}</div>
+    h+=`<div class="mc"><div class="mc-top"><h3>${ico(icoComida(T?T.n[i]:t[0]),30)}${T?esc(T.n[i]):t[0]}</h3><span>${T?T.h[i]:(t[1]||"")}</span></div><p>${txt}</p><div class="chips">${chipsDe(t[2])}</div>
     ${esHoy?`<button class="comi${comi[i]?" on":""}" data-comi="${i}" aria-pressed="${!!comi[i]}">${comi[i]?"✓ Marcado en Hoy":"Lo comí: marcar en Hoy"}</button>`:""}</div>`;
   });
   h+=`<p class="tipm">En el día de hoy, el botón “Lo comí” suma esas porciones a tu registro de la pestaña Hoy.${M&&PLAN.rec?" Las recetas que nombra tu minuta están aquí abajo.":""}</p>`;
   if(M&&PLAN.rec&&PLAN.rec.length){
     h+=`<div><h2>Tus <em>recetas</em></h2><p class="sub">Toca una receta para verla. Ya están ajustadas a tus porciones.</p></div><div class="recetas">`+
-      PLAN.rec.map(r=>`<details class="rct"><summary>${esc(r[0])}${r[1]?`<small>${esc(r[1])}</small>`:""}</summary><p>${esc(r[2])}</p></details>`).join("")+`</div>`;
+      PLAN.rec.map(r=>`<details class="rct"><summary>${ico(norm(r[1]||"")==="tips"?"brote":"olla",26)}${esc(r[0])}${r[1]?`<small>${esc(r[1])}</small>`:""}</summary><p>${esc(r[2])}</p></details>`).join("")+`</div>`;
   }
   return h;
 }
 function lunesDe(d){const x=new Date(d);x.setDate(x.getDate()-((x.getDay()+6)%7));return x}
 const sesion=s=>s&&(s[0]==="f"||s[0]==="c");
 function vistaEntreno(){
+  if(soloSup()) return vistaSup();
   if(CD()&&PLAN.sc) return vistaEntrenoCiclo();
   const sem=PLAN.s||[], lun=lunesDe(new Date());
   if(!sem.some(sesion)) return `<div><h1>Tu <em>entrenamiento</em></h1><p class="sub">Todavía no tienes un plan de entrenamiento cargado. Lo vemos en tu próximo control.</p></div>`;
@@ -498,13 +579,13 @@ function vistaProgreso(){
   const falta={};ORDEN.forEach(g=>falta[g]=0);
   for(let i=0;i<7;i++){const d=new Date();d.setDate(d.getDate()-i);const v=S.dias[fk(d)];if(!v)continue;ORDEN.forEach(g=>falta[g]+=Math.max(0,req(g)-(v[g]||0)));}
   const peor=ORDEN.slice().sort((a,b)=>falta[b]-falta[a])[0];
-  return `<div><h1>Mi <em>semana</em></h1><p class="sub">Últimos 7 días. Muéstrale este resumen a Romina en tu control.</p></div>
+  return `<div class="tit-ilus">${ico("brote",54)}<div><h1>Mi <em>semana</em></h1><p class="sub">Últimos 7 días. Muéstrale este resumen a Romina en tu control.</p></div></div>
   <div class="resumen"><div><small>Porciones cumplidas</small><p>${dias?Math.round(suma/dias*100):0}% en promedio</p></div>${plan?`<div><small>Entrenamientos</small><p>${ses} de ${plan} esta semana</p></div>`:""}</div>
   <div class="caja"><div class="barras">${barras}</div></div>
   ${falta[peor]>0&&dias?`<div class="caja"><span class="lbl">El grupo que más te cuesta</span><h2>${GRUPOS[peor].nombre}</h2><p class="sub">Te faltaron ${fr(falta[peor])} porciones estos días. Prueba sumarlas en una colación.</p></div>`:""}`;
 }
 function vistaGuia(){
-  return `<div><h1>Guía de <em>porciones</em></h1><p class="sub">Cada fila equivale a 1 porción. Dentro del grupo puedes intercambiar. Pesos de carnes y pescados en cocido.</p></div>
+  return `<div class="tit-ilus">${ico("bowl",54)}<div><h1>Guía de <em>porciones</em></h1><p class="sub">Cada fila equivale a 1 porción. Dentro del grupo puedes intercambiar. Pesos de carnes y pescados en cocido.</p></div></div>
   <input class="buscar" id="buscar" placeholder="Busca un alimento: palta, arroz…" value="${busq.replace(/"/g,"&quot;")}" aria-label="Buscar alimento"><div id="lista">${listaGuia()}</div>`;
 }
 const norm=s=>s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"");
@@ -512,7 +593,7 @@ function listaGuia(){
   const q=norm(busq.trim()); let h="";
   ORDEN.forEach(g=>{
     const rows=GUIA[g].filter(r=>!q||norm(r[0]).includes(q)); if(!rows.length)return;
-    h+=`<div class="gt" style="--c:${GRUPOS[g].c}"><i></i><b>${GRUPOS[g].nombre}</b></div>`+rows.map(r=>`<div class="al"><span>${r[0]}</span><span>${r[1]}</span></div>`).join("");
+    h+=`<div class="gt" style="--c:${GRUPOS[g].c}">${ico(g,30)}<b>${GRUPOS[g].nombre}</b></div>`+rows.map(r=>`<div class="al"><span>${r[0]}</span><span>${r[1]}</span></div>`).join("");
   });
   return h||`<p class="sub">No está en la lista. Anótalo y lo vemos en tu próximo control.</p>`;
 }
@@ -538,6 +619,8 @@ function render(){
   if(!PLAN&&PLAN_CIFRADO){nav.hidden=true;document.getElementById("hola").textContent="";app.innerHTML=vistaClave(errCarga);return}
   if(!PLAN){nav.hidden=true;document.getElementById("hola").textContent="";app.innerHTML=vistaCarga(errCarga);return}
   nav.hidden=false;
+  {const eb=nav.querySelector('[data-t="entreno"]');if(eb){eb.dataset.orig=eb.dataset.orig||eb.innerHTML;
+    eb.innerHTML=soloSup()?'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="9" width="18" height="7" rx="3.5" transform="rotate(-35 12 12.5)"/><path d="M10.2 7.8l3.6 9.4"/></svg>Suplementos':eb.dataset.orig;}}
   document.getElementById("hola").textContent=PLAN.n?`Hola, ${PLAN.n}`:"";
   app.innerHTML=`<div class="col">${{hoy:vistaHoy,minuta:vistaMinuta,entreno:vistaEntreno,progreso:vistaProgreso,guia:vistaGuia}[tab]()}</div>`;
   nav.querySelectorAll("button").forEach(b=>b.setAttribute("aria-selected",b.dataset.t===tab));
@@ -556,6 +639,7 @@ app.addEventListener("click",e=>{
   if(t.id==="ant"){fecha.setDate(fecha.getDate()-1);render();}
   else if(t.id==="sig"){fecha.setDate(fecha.getDate()+1);render();}
   else if(t.dataset.g){const k=fk(fecha),g=t.dataset.g,i=+t.dataset.i;S.dias[k]=S.dias[k]||{};const v=S.dias[k][g]||0;S.dias[k][g]=(i<v)?i:i+1;guardar();render();}
+  else if(t.dataset.sup){const k=fk(fecha),i=+t.dataset.sup;S.sup=S.sup||{};S.sup[k]=S.sup[k]||{};S.sup[k][i]=!S.sup[k][i];guardar();render();}
   else if(t.dataset.sd){diaSel=+t.dataset.sd;render();}
   else if(t.dataset.cdset){const x=new Date();x.setHours(0,0,0,0);x.setDate(x.getDate()-(+t.dataset.cdset));S.cdi=fk(x);const I=cdInfo(new Date());semMin=I.v;diaMin=I.dia;diaSel=I.dia;guardar();render();}
   else if(t.dataset.cdreset){delete S.cdi;guardar();render();}
