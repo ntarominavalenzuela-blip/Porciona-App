@@ -453,7 +453,7 @@ function supCaja(k,d){
 function supCuando(x){
   const DL=["lunes","martes","miércoles","jueves","viernes","sábados","domingos"];
   let t=x[4]&&x[4].length&&x[4].length<7?"Los "+x[4].map(i=>DL[i]).join(" y "):"Todos los días";
-  if(x[5]&&PLAN.mi){const a=lunesDe(new Date(PLAN.mi+"T12:00:00"));a.setDate(a.getDate()+(x[5][0]-1)*7);const b=lunesDe(new Date(PLAN.mi+"T12:00:00"));b.setDate(b.getDate()+(x[5][1]-1)*7+(x[4]&&x[4].length?Math.max(...x[4]):6));
+  if(x[5]&&PLAN.mi){const a=lunesDe(new Date(PLAN.mi+"T12:00:00"));a.setDate(a.getDate()+(x[5][0]-1)*7+(x[4]&&x[4].length?Math.min(...x[4]):0));const b=lunesDe(new Date(PLAN.mi+"T12:00:00"));b.setDate(b.getDate()+(x[5][1]-1)*7+(x[4]&&x[4].length?Math.max(...x[4]):6));
     t+=` · del ${a.getDate()} de ${MESES[a.getMonth()]} al ${b.getDate()} de ${MESES[b.getMonth()]}`}
   return t+(x[2]&&!(x[4]&&x[4].length&&x[4].length<7)?" · "+x[2]:"");
 }
